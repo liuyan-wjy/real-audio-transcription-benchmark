@@ -1,0 +1,26 @@
+{
+  "source": "NASA Image and Video Library — jsc2020m000250_Crew-1_Interview_Reel_Soichi_Noguchi_MP4_1080",
+  "durationSeconds": 1444.4,
+  "sizeBytes": 427592706,
+  "note": "Three 2-minute windows audited by ear against the MP4 audio track (start, ~10 min and ~20 min). Window 2 contains VoceText's first chunk seam (~09:43); VoceText's second seam (~19:21) falls about 8 s before Window 3 starts, so it is not covered. NASA's original broadcast captions contained several mishearings (e.g. 'bore engineer', 'N2N test', 'meeting certification') that were corrected by ear.",
+  "windows": [
+    {
+      "id": "win1",
+      "start": 0,
+      "end": 120,
+      "text": "Hi, my name is Soichi Noguchi from Japan. I am mission specialist one on Crew-1 mission to International Space Station. Well, my mission will be, uh, help support the commander and the pilot on the spacecraft, uh, Crew Dragon. And of course, once I arrive on the Space Station, I'll be a board engineer and do lots of science and maintenance and spacewalks, robotics, all kinds of work. Yeah, it's, uh, quite a difference. Demo-2 is, obviously it's a successful flight, but this is a test flight. This is our first end-to-end test from launch, docking, to coming back, and of course we are waiting for the safe return, but once after the return of the Demo-2, NASA will take a look at all the data along with SpaceX, and then NASA declares this is good vehicle to fly, meaning certification for the spaceflight. And after that our mission comes. So the Crew-1 is the first operational spaceflight after the certification given by NASA. Well, it's a good question. Obviously, NASA will check all the safety and all the system requirement, and NASA assures that this vehicle, the Crew Dragon made by SpaceX, is fit for the spaceflight. And that basically opened the door for any kind of spaceflight, including just a tourist flight or the commercial aimed flight, not just for the professional flight like us. So this is a big step on the commercial spaceflight. Well, I'm really fortunate enough to have good crew member. Hopper is our commander."
+    },
+    {
+      "id": "win2",
+      "start": 570,
+      "end": 690,
+      "text": "class of 1996. And that class obviously have a lot of people, 44 classmates, and a lot of interesting stories, but I'm in Houston since then. Well, I think the biggest thing to be an astronaut is the motivation, you know, you have to be motivated, highly motivated to become an astronaut. And you study physics, you study math, but you have to keep your aspiration to fly to space, and that's the main thing. Yes, I have my lovely wife and three daughters, and they are now in Japan. Of course, in this situation, COVID-19, they are not freely come to here, and I don't have much chance to go back to Japan, so that's kind of a separation. So that's one tough situation for me, but we'll be together although we are physically separated. Yes, my kids are fortunate enough to attend my two previous launches. The first time on the Space Shuttle, they are elementary school, and they just enjoy traveling to Florida aside from the rocket launch. And on my Soyuz launch, they are almost teenagers, and they can understand all those anxiety and the feeling of the rush and the feeling of excitement. So second time is more memorable. Hopefully this time they are now grown up, but they are still very happy to"
+    },
+    {
+      "id": "win3",
+      "start": 1170,
+      "end": 1290,
+      "text": "you wake up and you try to feel like normal, but obviously you know you're going to space that day. And all the sequence from medical checkup, suit up, walk out to the pad, and arriving at the pad and getting into the capsule, everything is different. Although we do lots of dress rehearsal type of training, the launch day is different, and I'm really looking forward to go back to that launch day. I think my memory on the launch day on the Space Shuttle, especially for the Space Shuttle, is very vivid. You know, we visit the launch pad many, many times and see a lot of people, a lot of technicians working around the vehicle. But on the launch day, it's only you and the support closeout crew, and all the rest of the people is outside those three-mile perimeter. So there's nobody around the launch pad, and the vehicle is definitely like a living creature. All the pipes, all the pipelines are alive, and there's fueling going on. So I really remember the morning of the launch day arriving at the pad, hey, this vehicle is alive and waiting to go up. So I kind of expect the same kind of excitement on the launch day to the 39A with the Crew Dragon. Well, many people say, especially the returning crew, they feel like they never missed a day on Space Station, meaning on day one of the returning flight they feel like they were on the station yesterday as well, meaning you quickly go back to the old habits of going back to the zero"
+    }
+  ]
+}

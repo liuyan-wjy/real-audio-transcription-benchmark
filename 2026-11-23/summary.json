@@ -1,0 +1,164 @@
+{
+  "benchmarkDate": "2026-11-23",
+  "scorer": "Word-level Levenshtein WER after the normalization below (VoceText internal scorer, not published)",
+  "normalization": {
+    "caseInsensitive": true,
+    "punctuationStripped": true,
+    "fillersStripped": ["uh", "um", "erm", "er", "mm", "hmm", "mhm"],
+    "contractionsAndSpellingNormalized": true,
+    "sampleSpecificRules": "St Anne's, Ditchburn's, 39 A, COVID-19, juke box; plus loose equivalences around=round and until=till. Removing them changes no ranking.",
+    "scoredExport": "TXT for every service"
+  },
+  "samples": {
+    "sample1": {
+      "id": "sample1-accented-interview",
+      "file": "sample1-accented-interview.mp3",
+      "durationSeconds": 213.0,
+      "sizeBytes": 3413932,
+      "format": "MP3, 24 kHz stereo, 128 kbps",
+      "sourceTitle": "Phil Baker interviewed by Rachael Pirie (Lancaster University Jukebox Project Archive GB366/2/BL/1/2)",
+      "sourceUrl": "https://wp.lancs.ac.uk/jukebox/stories/interviews/jbp-bl-01/",
+      "audioUrl": "https://wp.lancs.ac.uk/jukebox/files/2024/10/JBP-02-BL-01-02-20240611X.mp3",
+      "excerptRange": "00:01:23.0 - 00:04:56.0",
+      "license": "CC BY 4.0",
+      "refWords": 556,
+      "refTurns": 13,
+      "referenceFile": "/benchmarks/2026-11-23/sample1-accented-interview.ref.json"
+    },
+    "sample2": {
+      "id": "sample2-nasa-24m",
+      "file": "sample2-nasa-24m.mp4",
+      "durationSeconds": 1444.416,
+      "sizeBytes": 50316328,
+      "format": "MP4 (H.264 480x270 + bit-identical NASA 48 kHz stereo AAC audio stream copied with -c:a copy)",
+      "sourceTitle": "NASA's SpaceX Crew-1 Interviews: Soichi Noguchi (jsc2020m000250_Crew-1_Interview_Reel_Soichi_Noguchi_MP4_1080)",
+      "sourceUrl": "https://images.nasa.gov/details/jsc2020m000250_Crew-1_Interview_Reel_Soichi_Noguchi_MP4_1080",
+      "videoUrl": "https://images-assets.nasa.gov/video/jsc2020m000250_Crew-1_Interview_Reel_Soichi_Noguchi_MP4_1080/jsc2020m000250_Crew-1_Interview_Reel_Soichi_Noguchi_MP4_1080~medium.mp4",
+      "license": "Public Domain (NASA)",
+      "auditedWindows": ["00:00-02:00", "09:30-11:30", "19:30-21:30"],
+      "auditedRefWords": 768,
+      "vocetextChunkSeams": [
+        "~09:43 (inside win2)",
+        "~19:21 (not audited; win3 starts at 19:30)"
+      ],
+      "referenceFile": "/benchmarks/2026-11-23/sample2-nasa-windows.ref.json"
+    }
+  },
+  "runs": {
+    "sample1": {
+      "vocetext": {
+        "plan": "Pro",
+        "settings": "English, Identify speakers ON (Deepgram Nova-3, automatic speaker count)",
+        "uploadedBytes": 647396,
+        "serverSeconds": 11.74,
+        "wallClockSeconds": 18.0,
+        "wer": 0.1835,
+        "edits": 102,
+        "substitutions": 50,
+        "insertions": 28,
+        "deletions": 24,
+        "speakerWordErrorRate": 0.0545,
+        "wrongSpeakerWords": 29,
+        "matchedWords": 532,
+        "detectedTurns": 7,
+        "exportsTestedPlan": ["TXT", "DOCX", "SRT", "VTT", "JSON"]
+      },
+      "turboscribe": {
+        "plan": "Free (3 files/day, up to 30 min)",
+        "settings": "English, Whale mode (default), Recognize speakers ON (2 speakers)",
+        "uploadedBytes": 3413932,
+        "uploadSeconds": 5.0,
+        "transcriptionSeconds": 48.93,
+        "uploadPlusTranscriptionSeconds": 53.9,
+        "wer": 0.1115,
+        "edits": 62,
+        "substitutions": 30,
+        "insertions": 20,
+        "deletions": 12,
+        "speakerWordErrorRate": 0.0018,
+        "wrongSpeakerWords": 1,
+        "matchedWords": 544,
+        "detectedTurns": 11,
+        "exportsTestedPlan": ["TXT (watermarked)", "DOCX", "PDF", "SRT", "VTT"]
+      },
+      "otter": {
+        "plan": "Basic (Free — 3 lifetime imports, 300 min/month)",
+        "settings": "English (US), automatic speaker identification",
+        "uploadedBytes": 3413932,
+        "uploadSeconds": 5.52,
+        "transcriptionSeconds": 33.4,
+        "wallClockSeconds": 38.92,
+        "wer": 0.1457,
+        "edits": 81,
+        "substitutions": 39,
+        "insertions": 28,
+        "deletions": 14,
+        "speakerWordErrorRate": 0.0092,
+        "wrongSpeakerWords": 5,
+        "matchedWords": 542,
+        "detectedTurns": 12,
+        "exportsTestedPlan": ["TXT only (DOCX/PDF/SRT Pro-only)"]
+      }
+    },
+    "sample2": {
+      "vocetext": {
+        "plan": "Pro (same engine and pipeline as Free for files up to 30 min without speaker ID)",
+        "settings": "English, Identify speakers OFF (Whisper large-v3-turbo, 3 parallel chunks)",
+        "uploadedBytes": 4109715,
+        "chunkBytes": [1681979, 1647213, 780523],
+        "prepAndUploadSeconds": 18.4,
+        "serverSeconds": 35.38,
+        "wallClockSeconds": 55.94,
+        "effectiveRealtimeFactor": 25.8,
+        "coverage": "complete (24:04)",
+        "totalHypWords": 3042,
+        "combinedWer": 0.0417,
+        "combinedEdits": 32,
+        "windows": {
+          "win1": { "wer": 0.0604, "edits": 16, "refWords": 265 },
+          "win2": { "wer": 0.0178, "edits": 4, "refWords": 225 },
+          "win3": { "wer": 0.0432, "edits": 12, "refWords": 278 }
+        },
+        "exportsTestedPlan": ["TXT", "DOCX", "SRT", "VTT", "JSON"]
+      },
+      "turboscribe": {
+        "plan": "Free",
+        "settings": "English, Whale mode (default), Recognize speakers OFF",
+        "uploadedBytes": 50316328,
+        "uploadSeconds": 11.57,
+        "transcriptionSeconds": 140.05,
+        "uploadPlusTranscriptionSeconds": 151.62,
+        "effectiveRealtimeFactor": 9.5,
+        "coverage": "complete (24:04)",
+        "totalHypWords": 3045,
+        "combinedWer": 0.0391,
+        "combinedEdits": 30,
+        "windows": {
+          "win1": { "wer": 0.034, "edits": 9, "refWords": 265 },
+          "win2": { "wer": 0.0489, "edits": 11, "refWords": 225 },
+          "win3": { "wer": 0.036, "edits": 10, "refWords": 278 }
+        },
+        "exportsTestedPlan": ["TXT (watermarked)", "DOCX", "PDF", "SRT", "VTT"]
+      },
+      "otter": {
+        "plan": "Basic (Free — 3 lifetime imports, 300 min/month)",
+        "settings": "English (US)",
+        "uploadedBytes": 50316328,
+        "uploadSeconds": 6.67,
+        "transcriptionSeconds": 196.58,
+        "wallClockSeconds": 203.25,
+        "effectiveRealtimeFactor": 7.1,
+        "coverage": "incomplete — stopped at 10:40 despite deducting 24 minutes of quota",
+        "totalHypWords": 1385,
+        "combinedWer": 0.4531,
+        "combinedEdits": 348,
+        "windows": {
+          "win1": { "wer": 0.0642, "edits": 17, "refWords": 265 },
+          "win2": { "wer": 0.4044, "edits": 91, "refWords": 225 },
+          "win3": { "wer": 0.8633, "edits": 240, "refWords": 278 }
+        },
+        "exportsTestedPlan": ["TXT only (DOCX/PDF/SRT Pro-only)"]
+      }
+    }
+  }
+}
