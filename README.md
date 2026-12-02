@@ -1,10 +1,10 @@
 # Real-Recording AI Audio & Video Transcription Benchmark (Nov 2026)
 
-Public, reproducible real-world benchmark comparing **VoceText**, **TurboScribe (Free, Whale default)**, and **Otter.ai (Basic Free)** on publicly licensed audio and video recordings, alongside a checked November 2026 comparison of free online transcription and SRT subtitle tiers.
+Public, reproducible real-world benchmark comparing **VoceText**, **TurboScribe (Free, Whale default)**, and **Otter.ai (Basic Free)** on publicly licensed audio and video recordings, alongside a checked November–December 2026 comparison of free online transcription and SRT subtitle tiers.
 
 - **Full benchmark report & methodology:** [vocetext.com/blog/real-audio-transcription-benchmark](https://vocetext.com/blog/real-audio-transcription-benchmark)
-- **Free audio transcription tools compared (Nov 2026):** [vocetext.com/blog/free-audio-transcription-tools-compared](https://vocetext.com/blog/free-audio-transcription-tools-compared)
-- **Free SRT subtitle generators compared (Nov 2026):** [vocetext.com/blog/free-subtitle-generators-compared](https://vocetext.com/blog/free-subtitle-generators-compared)
+- **Free audio transcription tools compared (updated Dec 2026):** [vocetext.com/blog/free-audio-transcription-tools-compared](https://vocetext.com/blog/free-audio-transcription-tools-compared)
+- **Free SRT subtitle generators compared (updated Dec 2026):** [vocetext.com/blog/free-subtitle-generators-compared](https://vocetext.com/blog/free-subtitle-generators-compared)
 - **Side-by-side comparisons:** [VoceText vs TurboScribe](https://vocetext.com/turboscribe-alternative) · [VoceText vs Otter.ai](https://vocetext.com/otter-alternative)
 
 > **Disclosure:** This benchmark is maintained by the author of [VoceText](https://vocetext.com/). Every test uses publicly licensed recordings and ear-audited ground truth (`2026-11-23/*.ref.json`), and we publish both where VoceText leads (long MP4 upload size and end-to-end speed) and where competitors beat VoceText (heavily accented two-speaker diarization).
@@ -18,7 +18,7 @@ Public, reproducible real-world benchmark comparing **VoceText**, **TurboScribe 
 - **Ground truth:** Three 2-minute ear-audited windows (`00:00–02:00`, `09:30–11:30`, `19:30–21:30`, **768 normalized words**). See [`2026-11-23/sample2-nasa-windows.ref.json`](./2026-11-23/sample2-nasa-windows.ref.json).
 
 | Service & Settings (23 Nov 2026) | End-to-End Time | Effective Speed | Uploaded Data | Coverage | 3-Window Audited WER (768 words) | Free/Tested Exports |
-| --- | ---: | ---: | ---: | --- | ---: | --- |
+| --- | ---: | ---: | ---: | --- | --- | --- |
 | **[VoceText](https://vocetext.com/)** (Whisper `large-v3-turbo`, 3 parallel chunks) | **55.9 s** | **25.8×** | **3.92 MB** (Ogg/Opus, **91.8% smaller**) | Complete (`24:04`) | **4.17%** (32 edits) | TXT, Word (DOCX), SRT, VTT, JSON (no watermark) |
 | **TurboScribe** (Free · Whale default) | 151.6 s | 9.5× | 48.0 MB (full MP4) | Complete (`24:04`) | **3.91%** (30 edits) | TXT (banner line), DOCX, PDF, SRT, VTT |
 | **Otter.ai** (Basic Free · English US) | 203.2 s | 7.1× | 48.0 MB (full MP4) | **Stopped at 10:40** (>55% missing despite deducting 24 min) | Incomplete (6.42% on Window 1) | TXT only (DOCX/PDF/SRT paid) |
@@ -28,7 +28,7 @@ Public, reproducible real-world benchmark comparing **VoceText**, **TurboScribe 
 - **Ground truth:** Full excerpt audited by ear (**556 normalized words**, **13 speaker turns**). See [`2026-11-23/sample1-accented-interview.ref.json`](./2026-11-23/sample1-accented-interview.ref.json).
 
 | Service & Settings (23 Nov 2026) | End-to-End Time | Uploaded Data | WER (556 words) | Speaker Word Error | Turns Detected |
-| --- | ---: | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | --- | --- | --- |
 | **[VoceText Pro](https://vocetext.com/interview-transcription)** (Deepgram Nova-3, auto speaker count) | **~18 s** | **632 KB** (Ogg/Opus) | 18.35% (102 edits) | 5.45% (29 / 532) | 7 / 13 |
 | **TurboScribe Free** (Whale default, `2 speakers` set) | ~54 s | 3.26 MB (MP3) | **11.15%** (62 edits) | **0.18%** (1 / 544) | 11 / 13 |
 | **Otter.ai Basic** (English US, auto speakers) | 38.9 s | 3.26 MB (MP3) | 14.57% (81 edits) | 0.92% (5 / 542) | 12 / 13 |
@@ -37,11 +37,11 @@ Public, reproducible real-world benchmark comparing **VoceText**, **TurboScribe 
 
 ---
 
-## Free Online Transcription Tiers Compared (Checked November 2026)
+## Free Online Transcription Tiers Compared (Updated 1 December 2026)
 
 | Tool | How Checked | Sign-Up Needed? | Free Limit | Free Exports | Notes / Catch |
 | --- | --- | --- | --- | --- | --- |
-| **[VoceText](https://vocetext.com/)** | Live test (23 Nov 2026) | **No** (guest); optional free account | **Guest:** 1 file/day, 10 min<br>**Free acct:** 3 files/day, 30 min/file, 10 hrs/mo | TXT, Word (DOCX), SRT, VTT, JSON (no watermark) | Browser extracts audio locally; 20 languages; no translation; speaker ID on Pro ($10/mo, up to 10 hrs/mo) |
+| **[VoceText](https://vocetext.com/)** | Live test (23 Nov 2026; pricing updated 1 Dec 2026) | **No** (guest); optional free account | **Guest:** 1 file/day, 10 min<br>**Free acct:** 2 files/day, 30 min/file, 3 hrs/mo | TXT, Word (DOCX), SRT, VTT, JSON (no watermark) | Browser extracts audio locally; 20 languages; no translation; **$5 one-time 7-Day Pass** (10 hrs, up to 1 hr speaker ID, no subscription) or Pro ($10/mo or $96/yr, 100 hrs/mo, up to 10 hrs speaker ID) |
 | **TurboScribe Free** | Live test (23 Nov 2026) | Yes | 3 files/day, 30 min/file | DOCX, PDF, SRT, VTT, TXT | Free speaker labels; TXT adds banner line; uploads full video |
 | **Otter.ai Basic** | Live test (23 Nov 2026) | Yes | 300 min/mo, 30 min/file, **3 lifetime imports** | TXT only | Built for live meetings; DOCX/SRT locked to Pro; stopped at 10:40 on 24m MP4 test |
 | **Riverside Transcriber** | Vendor docs (Nov 2026) | No | No stated cap (standalone tool) | TXT, SRT | No DOCX export; no speaker labels on standalone free tool |
@@ -65,7 +65,7 @@ Public, reproducible real-world benchmark comparing **VoceText**, **TurboScribe 
 - [Transcribe Audio to Text Free Online](https://vocetext.com/)
 - [Video to SRT Converter](https://vocetext.com/video-to-srt) · [Free Subtitle Generator](https://vocetext.com/subtitle-generator)
 - [Audio to Word (DOCX) Converter](https://vocetext.com/audio-to-word) · [MP3 to Text](https://vocetext.com/mp3-to-text)
-- [Interview Transcription](https://vocetext.com/interview-transcription)
+- [Interview Transcription](https://vocetext.com/interview-transcription) · [Pricing & $5 7-Day Pass](https://vocetext.com/pricing)
 
 ## License & Attribution
 - Reference transcripts in `2026-11-23/` derive from NASA Public Domain media (Sample 2) and Lancaster University Jukebox Project Archive under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (Sample 1).
