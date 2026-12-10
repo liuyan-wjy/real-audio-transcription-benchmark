@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Recording AI Audio &amp; Video Transcription Benchmark (2026 · CC BY 4.0)</title>
+  <meta name="description" content="Open, ear-audited speech-to-text benchmarks on real public recordings: upload size, speed, WER, speaker diarization, and VRAM across VoceText, TurboScribe, Otter.ai, Whisper large-v3-turbo, and Cohere Transcribe 2.0." />
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --muted:#94a3b8; --accent:#f97316; --link:#38bdf8; --border:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    main { max-width:960px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+    h1 { font-size:2rem; line-height:1.2; margin:0 0 .75rem; }
+    h2 { font-size:1.35rem; margin:2.2rem 0 .75rem; border-bottom:1px solid var(--border); padding-bottom:.35rem; }
+    p, li { color:var(--text); }
+    .meta { color:var(--muted); font-size:.95rem; margin-bottom:1.5rem; }
+    a { color:var(--link); text-decoration:underline; text-underline-offset:2px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin:1.25rem 0 1.75rem; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; }
+    .stat strong { display:block; font-size:1.5rem; color:var(--accent); }
+    .stat span { font-size:.88rem; color:var(--muted); }
+    table { width:100%; border-collapse:collapse; margin:1rem 0 1.5rem; font-size:.93rem; background:var(--card); border-radius:8px; overflow:hidden; }
+    th, td { padding:.7rem .8rem; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+    th { background:#0b1220; font-weight:600; color:#f8fafc; }
+    tr:last-child td { border-bottom:none; }
+    .box { background:var(--card); border-left:4px solid var(--accent); padding:1rem 1.2rem; border-radius:6px; margin:1.25rem 0; }
+    footer { margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--border); color:var(--muted); font-size:.9rem; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Real-Recording AI Audio & Video Transcription Benchmark (2026)",
+    "description": "Ear-audited word error rate (WER), speaker attribution error, upload byte counts, and turnaround latency across real public NASA and Lancaster University recordings.",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "url": "https://vocetext.com/blog/real-audio-transcription-benchmark",
+    "sameAs": [
+      "https://doi.org/10.5281/zenodo.24585094",
+      "https://doi.org/10.6084/m9.figshare.35140081.v1",
+      "https://github.com/liuyan-wjy/real-audio-transcription-benchmark"
+    ],
+    "creator": { "@type": "Person", "name": "hex", "url": "https://vocetext.com/" }
+  }
+  </script>
+</head>
+<body>
+<main>
+  <h1>Real-Recording AI Audio &amp; Video Transcription Benchmark (2026)</h1>
+  <p class="meta">Open CC BY 4.0 Dataset &amp; Reference Report · Maintained by <a href="https://vocetext.com/">VoceText</a> · Last updated December 2026</p>
+
+  <p>Marketing pages for speech-to-text web apps rarely show how tools behave on real multi-minute MP4 videos or heavily accented, reverberant interviews. This open repository publishes ear-audited ground-truth reference transcripts, exact uploaded byte counts, turnaround times, and word/speaker error breakdowns across publicly licensed recordings.</p>
+
+  <div class="grid">
+    <div class="stat"><strong>-91.8%</strong><span>MP4 upload reduction via browser-side Ogg/Opus extraction (48.0 MB → 3.92 MB)</span></div>
+    <div class="stat"><strong>55.9 s</strong><span>End-to-end VoceText run on 24m04s NASA MP4 (25.8× real-time, 4.17% WER)</span></div>
+    <div class="stat"><strong>25.9 s</strong><span>Cohere Transcribe 2.0 Nano (450M) on 16 GB Tesla T4 (55.7× real-time, 1.85 GB VRAM)</span></div>
+    <div class="stat"><strong>CC BY 4.0</strong><span>All reference JSONs &amp; scoring notes open for independent reproduction</span></div>
+  </div>
+
+  <h2>1. Live Web App Benchmark: 24-Minute Accented NASA MP4 (48.0 MB)</h2>
+  <p>Source recording: <em>NASA SpaceX Crew-1 Interviews: Soichi Noguchi</em> (Public Domain, 24m04s, Japanese-accented English). Audited across three 2-minute windows totaling 768 normalized words. Full methodology and error examples live in the <a href="https://vocetext.com/blog/real-audio-transcription-benchmark">VoceText vs. TurboScribe vs. Otter.ai Benchmark</a>.</p>
+  <table>
+    <thead>
+      <tr><th>Service &amp; Pipeline</th><th>Total Time</th><th>Uploaded Data</th><th>Coverage</th><th>3-Window WER</th><th>Free Exports</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong><a href="https://vocetext.com/audio-to-text">VoceText</a></strong> (Whisper large-v3-turbo, 3 parallel chunks)</td><td><strong>55.9 s</strong> (25.8×)</td><td><strong>3.92 MB</strong> (Ogg/Opus)</td><td>Complete (24:04)</td><td><strong>4.17%</strong> (32 edits)</td><td>TXT, DOCX, SRT, VTT, JSON (no watermark)</td></tr>
+      <tr><td><strong>TurboScribe</strong> (Free · Whale default)</td><td>151.6 s (9.5×)</td><td>48.0 MB (full MP4)</td><td>Complete (24:04)</td><td><strong>3.91%</strong> (30 edits)</td><td>TXT (banner), DOCX, PDF, SRT, VTT</td></tr>
+      <tr><td><strong>Otter.ai</strong> (Basic Free)</td><td>203.2 s (7.1×)</td><td>48.0 MB (full MP4)</td><td>Stopped at 10:40</td><td>Incomplete (&gt;55% missing)</td><td>TXT only (3 lifetime file imports)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Two-Speaker Heavy-Accent Oral History (Lancaster University, CC BY 4.0)</h2>
+  <p>Source recording: 3m33s reverberant Northern English (Lancashire) interview (556 ear-audited words, 13 speaker turns). Followed up in December 2026 with Apache-2.0 open-weight testing on an NVIDIA Tesla T4 (16 GB) in our <a href="https://vocetext.com/blog/cohere-transcribe-2-vs-whisper-benchmark">Cohere Transcribe 2.0 vs. Whisper Benchmark</a>.</p>
+  <table>
+    <thead>
+      <tr><th>System / Model</th><th>Mode / Diarization</th><th>WER (556 words)</th><th>Speaker Word Error</th><th>Run Time</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>TurboScribe Whale (Nov 2026)</td><td>Recognize speakers ON (n=2)</td><td><strong>11.15%</strong></td><td><strong>0.18%</strong></td><td>~54 s</td></tr>
+      <tr><td>Cohere Transcribe 2.0 (2B) + SpeechBrain</td><td>Clean + Apache-2.0 ECAPA-TDNN (n=2, T4)</td><td><strong>13.67%</strong></td><td><strong>2.77%</strong></td><td>18.7 s</td></tr>
+      <tr><td>Otter.ai Basic (Nov 2026)</td><td>Auto speaker ID</td><td>14.57%</td><td>0.92%</td><td>38.9 s</td></tr>
+      <tr><td>Whisper large-v3-turbo (same T4)</td><td>No diarization</td><td>15.11%</td><td>—</td><td>27.5 s</td></tr>
+      <tr><td>VoceText Pro (Deepgram Nova-3)</td><td>Auto speaker count</td><td>18.35%</td><td>5.45%</td><td><strong>~18 s</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="box">
+    <strong>Try browser-side Opus extraction yourself:</strong> Test one audio or video clip per day (up to 10 minutes, zero sign-up) on <a href="https://vocetext.com/">VoceText</a>, export clean captions via the <a href="https://vocetext.com/subtitle-generator">SRT &amp; VTT subtitle generator</a>, or compare vendor limits in our <a href="https://vocetext.com/blog/free-audio-transcription-tools-compared">2026 free audio transcription comparison</a>.
+  </div>
+
+  <h2>3. Open Archives, DOIs &amp; Source Data</h2>
+  <ul>
+    <li><strong>GitHub Data Repo:</strong> <a href="https://github.com/liuyan-wjy/real-audio-transcription-benchmark">liuyan-wjy/real-audio-transcription-benchmark</a></li>
+    <li><strong>Open-Source Cohere 2.0 Pipeline:</strong> <a href="https://github.com/liuyan-wjy/cohere-transcribe-2-pipeline">liuyan-wjy/cohere-transcribe-2-pipeline</a></li>
+    <li><strong>Zenodo (CERN) Archive:</strong> <a href="https://doi.org/10.5281/zenodo.24585094">DOI 10.5281/zenodo.24585094</a></li>
+    <li><strong>Figshare Dataset:</strong> <a href="https://doi.org/10.6084/m9.figshare.35140081.v1">DOI 10.6084/m9.figshare.35140081.v1</a></li>
+    <li><strong>Hugging Face Datasets:</strong> <a href="https://huggingface.co/datasets/hexbuild/real-audio-transcription-benchmark-2026">hexbuild/real-audio-transcription-benchmark-2026</a></li>
+    <li><strong>Kaggle Datasets:</strong> <a href="https://www.kaggle.com/datasets/liuywjy/real-world-ai-audio-transcription-benchmark-2026">real-world-ai-audio-transcription-benchmark-2026</a></li>
+  </ul>
+
+  <footer>
+    Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Built and published by hex (<a href="https://vocetext.com/">vocetext.com</a>).
+  </footer>
+</main>
+</body>
+</html>
