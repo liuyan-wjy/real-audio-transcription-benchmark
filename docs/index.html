@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://liuyan-wjy.github.io/real-audio-transcription-benchmark/" />
   <title>Real-Recording AI Audio &amp; Video Transcription Benchmark (2026 · CC BY 4.0)</title>
   <meta name="description" content="Open, ear-audited speech-to-text benchmarks on real public recordings: upload size, speed, WER, speaker diarization, and VRAM across VoceText, TurboScribe, Otter.ai, Whisper large-v3-turbo, and Cohere Transcribe 2.0." />
   <style>
@@ -25,6 +26,7 @@
     tr:last-child td { border-bottom:none; }
     .box { background:var(--card); border-left:4px solid var(--accent); padding:1rem 1.2rem; border-radius:6px; margin:1.25rem 0; }
     footer { margin-top:3rem; padding-top:1.25rem; border-top:1px solid var(--border); color:var(--muted); font-size:.9rem; }
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
   </style>
   <script type="application/ld+json">
   {
@@ -59,7 +61,7 @@
 
   <h2>1. Live Web App Benchmark: 24-Minute Accented NASA MP4 (48.0 MB)</h2>
   <p>Source recording: <em>NASA SpaceX Crew-1 Interviews: Soichi Noguchi</em> (Public Domain, 24m04s, Japanese-accented English). Audited across three 2-minute windows totaling 768 normalized words. Full methodology and error examples live in the <a href="https://vocetext.com/blog/real-audio-transcription-benchmark">VoceText vs. TurboScribe vs. Otter.ai Benchmark</a>.</p>
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr><th>Service &amp; Pipeline</th><th>Total Time</th><th>Uploaded Data</th><th>Coverage</th><th>3-Window WER</th><th>Free Exports</th></tr>
     </thead>
@@ -68,11 +70,11 @@
       <tr><td><strong>TurboScribe</strong> (Free · Whale default)</td><td>151.6 s (9.5×)</td><td>48.0 MB (full MP4)</td><td>Complete (24:04)</td><td><strong>3.91%</strong> (30 edits)</td><td>TXT (banner), DOCX, PDF, SRT, VTT</td></tr>
       <tr><td><strong>Otter.ai</strong> (Basic Free)</td><td>203.2 s (7.1×)</td><td>48.0 MB (full MP4)</td><td>Stopped at 10:40</td><td>Incomplete (&gt;55% missing)</td><td>TXT only (3 lifetime file imports)</td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <h2>2. Two-Speaker Heavy-Accent Oral History (Lancaster University, CC BY 4.0)</h2>
   <p>Source recording: 3m33s reverberant Northern English (Lancashire) interview (556 ear-audited words, 13 speaker turns). Followed up in December 2026 with Apache-2.0 open-weight testing on an NVIDIA Tesla T4 (16 GB) in our <a href="https://vocetext.com/blog/cohere-transcribe-2-vs-whisper-benchmark">Cohere Transcribe 2.0 vs. Whisper Benchmark</a>.</p>
-  <table>
+  <div class="table-wrap"><table>
     <thead>
       <tr><th>System / Model</th><th>Mode / Diarization</th><th>WER (556 words)</th><th>Speaker Word Error</th><th>Run Time</th></tr>
     </thead>
@@ -83,7 +85,7 @@
       <tr><td>Whisper large-v3-turbo (same T4)</td><td>No diarization</td><td>15.11%</td><td>—</td><td>27.5 s</td></tr>
       <tr><td>VoceText Pro (Deepgram Nova-3)</td><td>Auto speaker count</td><td>18.35%</td><td>5.45%</td><td><strong>~18 s</strong></td></tr>
     </tbody>
-  </table>
+  </table></div>
 
   <div class="box">
     <strong>Try browser-side Opus extraction yourself:</strong> Test one audio or video clip per day (up to 10 minutes, zero sign-up) on <a href="https://vocetext.com/">VoceText</a>, export clean captions via the <a href="https://vocetext.com/subtitle-generator">SRT &amp; VTT subtitle generator</a>, or compare vendor limits in our <a href="https://vocetext.com/blog/free-audio-transcription-tools-compared">2026 free audio transcription comparison</a>.
